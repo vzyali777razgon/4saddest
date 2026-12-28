@@ -1,1 +1,48 @@
 
+name: Build 4SAD Plugin
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install CMake
+        uses: lukka/get-cmake@latest
+
+      - name: Configure CMake
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build VST3 and Standalone
+        run: cmake --build build --config Release --parallel 2
+
+      - name: Upload VST3
+        uses: actions/upload-artifact@v4
+        with:
+          name: 4SAD-${{ matrix.os }}-VST3
+          path: build/**/4SAD.vst3
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Upload Standalone
+        uses: actions/upload-artifact@v4
+        with:
+          name: 4SAD-${{ matrix.os }}-Standalone
+          path: build/**/4SAD*
+          if-no-files-found: warn
+          retention-days: 14
