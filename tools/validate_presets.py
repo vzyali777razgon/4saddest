@@ -49,7 +49,7 @@ def parameter_schema(texts):
             schema[m.group(1)] = (float(m.group(2)), float(m.group(3)))
         # Choice IDs and the number of legal zero-based indices.
         for m in re.finditer(
-            r'addChoice\s*\(\s*l\s*,\s*"([^"]+)"\s*,\s*\{\s*([^}]*)\}',
+            r'addChoice\s*\(\s*l\s*,\s*"([^"]+)"\s*,\s*"[^"]*"\s*,\s*\{\s*([^}]*)\}',
             text, re.S,
         ):
             count = len(re.findall(r'"[^"]*"', m.group(2)))
