@@ -33,7 +33,7 @@ inline const std::vector<FactoryPreset>& factoryPresets()
           "eq_low=-0.8;eq_lowfreq=120;eq_mid=0.4;eq_midfreq=2400;eq_q=1.1;eq_high=2.0;eq_highfreq=10500;"
           "delay_sync=3;delay_fb=12;delay_mix=4;delay_duck=75;"
           "reverb_type=1;reverb_size=35;reverb_decay=28;reverb_pre=24;reverb_mix=5;reverb_duck=65;"
-          "stereo_width=108;air_amount=24;noise_attack=1.2;noise_hold=55;noise_hysteresis=4;noise_attack=0.6;noise_hold=28;noise_hysteresis=3;air_freq=7200;air_drive=3.2;air_mix=100;" },
+          "stereo_width=108;air_amount=24;noise_attack=1.2;noise_hold=55;noise_hysteresis=4;air_freq=7200;air_drive=3.2;air_mix=100;" },
 
         // 2. TEWIQ — PROJECT_1: тёмный, собранный lead с контролируемой нижней серединой.
         { "ТЁМНЫЙ ПРИНЦ", "noise,tune,cheq,comp,sat,air,deess,delay,reverb,limiter",
