@@ -56,7 +56,7 @@ inline const std::vector<FactoryPreset>& factoryPresets()
 
         // 4. 3UMPH, DOPE17 — ЧЁРНЫЙ ШЁЛК: мягче верх, гладкая компрессия, широкая глубина.
         { "TRENDY", "noise,tune,cheq,comp,sat,air,deess,doubler,chorus,reverb,limiter",
-          "noise_thresh=-58;noise_reduce=8;noise_release=170;noise_release=190;tune_speed=38;tune_amount=92;tune_humanize=38;tune_vibrato=18;"
+          "noise_thresh=-58;noise_reduce=8;noise_release=190;tune_speed=38;tune_amount=92;tune_humanize=38;tune_vibrato=18;"
           "cheq_hpf=75;cheq_lf=1;cheq_lmff=300;cheq_lmf=-1.5;cheq_hmff=3200;cheq_hmf=1;cheq_hf=1.8;"
           "comp_mode=2;comp_thresh=-22;comp_ratio=2.6;comp_attack=22;comp_release=190;comp_makeup=2.5;"
           "sat_type=0;sat_drive=3.5;sat_tone=58;sat_mix=18;deess_amount=30;deess_freq=6500;"
