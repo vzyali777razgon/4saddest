@@ -43,7 +43,7 @@ def parameter_schema(texts):
         # Float parameter IDs and numeric min/max bounds.
         for m in re.finditer(
             r'addFloat\s*\(\s*l\s*,\s*"([^"]+)"\s*,\s*"[^"]*"\s*,\s*'
-            r'(-?\d+(?:\.\d+)?)f?\s*,\s*(-?\d+(?:\.\d+)?)f?',
+            r'(-?\d+(?:\.\d*)?)f?\s*,\s*(-?\d+(?:\.\d*)?)f?',
             text,
         ):
             schema[m.group(1)] = (float(m.group(2)), float(m.group(3)))
