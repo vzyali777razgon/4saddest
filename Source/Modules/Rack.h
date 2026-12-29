@@ -16,12 +16,12 @@ public:
     Rack()
     {
         add<SadNoise>();  add<SadTune>();    add<SadPitch>();   add<SadEQ>();     add<SadChEQ>();  add<SadComp>();
-        add<SadSat>();    add<SadDeEss>();   add<SadDoubler>(); add<SadDelay>();  add<SadReverb>(); add<SadStereo>();
+        add<SadSat>();    add<SadAir>();    add<SadDeEss>();   add<SadDoubler>(); add<SadDelay>();  add<SadReverb>(); add<SadStereo>();
         add<SadFlanger>(); add<SadChorus>(); add<SadPhaser>();  add<SadFlangus>(); add<SadLimiter>();
         setOrderFromString (defaultOrder());
     }
 
-    static juce::String defaultOrder() { return "noise,tune,eq,comp,sat,deess,doubler,stereo,delay,reverb,limiter"; }
+    static juce::String defaultOrder() { return "noise,tune,eq,comp,sat,air,deess,doubler,stereo,delay,reverb,limiter"; }
 
     int numModules() const noexcept { return (int) modules.size(); }
     Module& getModule (int index) { return *modules[(size_t) index]; }

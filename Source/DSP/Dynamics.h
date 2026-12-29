@@ -7,7 +7,7 @@ namespace sad::dsp
 //==============================================================================
 struct Gate
 {
-    struct P { float threshDb = -55, reduceDb = 20, releaseMs = 150; };
+    struct P { float threshDb = -55, reduceDb = 20, attackMs = 1.5f, releaseMs = 150, holdMs = 45, hysteresisDb = 4; };
     float meterInDb = -90, meterCutDb = 0;
 
     void prepare (double s) { sr = s; hp = SvfCoeffs::make (SvfCoeffs::HighPass, sr, 100.0f, 0.707f); reset(); }
@@ -16,8 +16,8 @@ struct Gate
     void process (float* const* ch, int chs, int n, const P& p)
     {
         const float aEnv = onePoleCoef (0.6f, sr), rEnv = onePoleCoef (35.0f, sr);
-        const float aG = onePoleCoef (1.5f, sr), rG = onePoleCoef (p.releaseMs, sr);
-        const int holdLen = (int) (0.045 * sr);
+        const float aG = onePoleCoef (p.attackMs, sr), rG = onePoleCoef (p.releaseMs, sr);
+        const int holdLen = (int) (p.holdMs * 0.001 * sr);
         float peak = 0, cutMax = 0;
         for (int i = 0; i < n; ++i)
         {
@@ -28,7 +28,7 @@ struct Gate
             const float db = gainToDb (env);
             // гистерезис 4 дБ и удержание: гейт не дребезжит на хвостах слов
             if (db > p.threshDb)             { open = true; hold = holdLen; }
-            else if (db < p.threshDb - 4.0f) { if (hold > 0) --hold; else open = false; }
+            else if (db < p.threshDb - p.hysteresisDb) { if (hold > 0) --hold; else open = false; }
             const float cut = open ? 0.0f : std::min (p.reduceDb, (p.threshDb - db) * 2.0f);
             const float target = dbToGain (-std::max (0.0f, cut));
             gain += (target - gain) * (target > gain ? aG : rG);

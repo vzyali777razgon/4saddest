@@ -172,9 +172,12 @@ private:
         if (id == "noise")
         {
             visual (new History (skin, mod, a, History::Kind::Gate), 18, 96, 244, 156);
-            knob ("noise_thresh", "Thresh", 140, 346, 104, "Всё тише порога приглушается. Ставь чуть выше уровня шума");
-            knob ("noise_reduce", "Reduce", 82, 482, 66, "На сколько дБ приглушать паузы");
-            knob ("noise_release", "Release", 198, 482, 66, "Как плавно гейт закрывается после фразы");
+            knob ("noise_thresh", "Thresh", 140, 334, 92, "Всё тише порога приглушается. Ставь чуть выше уровня шума");
+            knob ("noise_reduce", "Range", 82, 452, 60, "На сколько дБ приглушать паузы");
+            knob ("noise_release", "Release", 198, 452, 60, "Как плавно гейт закрывается после фразы");
+            knob ("noise_attack", "Attack", 48, 548, 42, "Как быстро гейт открывается");
+            knob ("noise_hold", "Hold", 140, 548, 42, "Сколько удерживать гейт открытым после фразы");
+            knob ("noise_hysteresis", "Hyst", 232, 548, 42, "Разница порогов открытия и закрытия");
         }
         else if (id == "tune")
         {
@@ -259,6 +262,15 @@ private:
             knob ("sat_tone", "Tone", 64, 518, 52, "Яркость насыщенного сигнала");
             knob ("sat_out", "Output", 170, 518, 52, "Громкость насыщенного сигнала");
             knob ("sat_mix", "Mix", 276, 518, 52, "Параллельное подмешивание");
+        }
+        else if (id == "air")
+        {
+            text ("UPPER HARMONICS", 170, 142, 20.0f, 0.9f);
+            text ("Generate controlled brightness above the selected frequency", 170, 178, 12.0f, 0.72f);
+            knob ("air_amount", "Amount", 170, 310, 104, "Сколько верхних гармоник добавить");
+            knob ("air_freq", "Freq", 80, 486, 58, "Частота, выше которой генерируются гармоники");
+            knob ("air_drive", "Drive", 170, 486, 58, "Насыщение исходной верхней полосы перед генерацией гармоник");
+            knob ("air_mix", "Mix", 260, 486, 58, "Подмешивание гармонического слоя");
         }
         else if (id == "deess")
         {

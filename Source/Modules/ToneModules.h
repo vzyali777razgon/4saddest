@@ -16,25 +16,31 @@ public:
     {
         addFloat (l, "noise_thresh",  "Noise Threshold", -80.f, -20.f, 0.1f, -55.f, "dB");
         addFloat (l, "noise_reduce",  "Noise Reduction",   0.f,  40.f, 0.1f,  20.f, "dB");
+        addFloat (l, "noise_attack",  "Noise Attack",      0.1f, 30.f, 0.1f, 1.5f, "ms", 2.0f);
         addFloat (l, "noise_release", "Noise Release",    20.f, 600.f, 1.f,  150.f, "ms", 150.f);
+        addFloat (l, "noise_hold",    "Noise Hold",        0.f, 250.f, 1.f,   45.f, "ms");
+        addFloat (l, "noise_hysteresis", "Noise Hysteresis", 0.f, 12.f, 0.1f, 4.f, "dB");
     }
     void attach (Apvts& a) override
     {
         th = a.getRawParameterValue ("noise_thresh");
         red = a.getRawParameterValue ("noise_reduce");
+        atk = a.getRawParameterValue ("noise_attack");
         rel = a.getRawParameterValue ("noise_release");
+        hold = a.getRawParameterValue ("noise_hold");
+        hyst = a.getRawParameterValue ("noise_hysteresis");
     }
     void prepare (double s) override { gate.prepare (s); }
     void reset() override { gate.reset(); }
     void process (float* const* ch, int chs, int n) override
     {
-        gate.process (ch, chs, n, { th->load(), red->load(), rel->load() });
+        gate.process (ch, chs, n, { th->load(), red->load(), atk->load(), rel->load(), hold->load(), hyst->load() });
         set (0, gate.meterInDb);
         set (1, gate.meterCutDb);
     }
 private:
     dsp::Gate gate;
-    Param th = nullptr, red = nullptr, rel = nullptr;
+    Param th = nullptr, red = nullptr, atk = nullptr, rel = nullptr, hold = nullptr, hyst = nullptr;
 };
 
 //==============================================================================
@@ -221,6 +227,90 @@ public:
 private:
     dsp::DeEsser de;
     Param p[5] {};
+};
+
+//==============================================================================
+//==============================================================================
+// High-band harmonic exciter. Generates band-limited upper harmonics rather than
+// applying a static high-shelf boost. All state is allocated in the module object.
+class SadAir : public Module
+{
+public:
+    SadAir() : Module ("SadAir", "air") {}
+
+    void addParameters (Layout& l) override
+    {
+        addFloat (l, "air_amount", "Air Harmonics", 0.f, 100.f, 1.f, 0.f, "%");
+        addFloat (l, "air_freq", "Air Frequency", 2000.f, 12000.f, 10.f, 6500.f, "Hz", 6000.f);
+        addFloat (l, "air_drive", "Air Drive", 1.f, 8.f, 0.1f, 3.f, "x", 2.5f);
+        addFloat (l, "air_mix", "Air Mix", 0.f, 100.f, 1.f, 100.f, "%");
+    }
+
+    void attach (Apvts& a) override
+    {
+        amount = a.getRawParameterValue ("air_amount");
+        frequency = a.getRawParameterValue ("air_freq");
+        drive = a.getRawParameterValue ("air_drive");
+        mix = a.getRawParameterValue ("air_mix");
+    }
+
+    void prepare (double sampleRate) override
+    {
+        sr = juce::jmax (8000.0, sampleRate);
+        reset();
+    }
+
+    void reset() override
+    {
+        lowInput.fill (0.0f);
+        lowHarmonic.fill (0.0f);
+        amountSmooth = amount != nullptr ? amount->load() * 0.01f : 0.0f;
+    }
+
+    void process (float* const* ch, int chs, int n) override
+    {
+        const int channels = juce::jlimit (1, 2, chs);
+        const float cutoff = juce::jlimit (2000.0f, (float) (sr * 0.40), frequency->load());
+        const float inputAlpha = 1.0f - std::exp (-juce::MathConstants<float>::twoPi * cutoff / (float) sr);
+        const float harmonicCutoff = juce::jmin (cutoff * 0.75f, (float) (sr * 0.35));
+        const float harmonicAlpha = 1.0f - std::exp (-juce::MathConstants<float>::twoPi * harmonicCutoff / (float) sr);
+        const float target = amount->load() * 0.01f * mix->load() * 0.01f;
+        const float driveAmount = drive->load();
+        float low[2] = { lowInput[0], lowInput[1] };
+        float harmonicLow[2] = { lowHarmonic[0], lowHarmonic[1] };
+
+        for (int i = 0; i < n; ++i)
+        {
+            // One shared control trajectory keeps stereo channels perfectly linked.
+            amountSmooth += (target - amountSmooth) * 0.0025f;
+            for (int c = 0; c < channels; ++c)
+            {
+                const float dry = ch[c][i];
+                low[c] += inputAlpha * (dry - low[c]);
+                const float high = dry - low[c];
+
+                // Softly limited upper band generates a second-harmonic component.
+                // A second high-pass keeps low-frequency products out of the mix.
+                const float shaped = std::tanh (high * driveAmount);
+                const float square = shaped * shaped;
+                harmonicLow[c] += harmonicAlpha * (square - harmonicLow[c]);
+                const float upperHarmonic = square - harmonicLow[c];
+                ch[c][i] = dry + upperHarmonic * (0.35f * amountSmooth);
+            }
+        }
+
+        for (int c = 0; c < channels; ++c)
+        {
+            lowInput[(size_t) c] = low[c];
+            lowHarmonic[(size_t) c] = harmonicLow[c];
+        }
+    }
+
+private:
+    Param amount = nullptr, frequency = nullptr, drive = nullptr, mix = nullptr;
+    double sr = 44100.0;
+    std::array<float, 2> lowInput {}, lowHarmonic {};
+    float amountSmooth = 0.0f;
 };
 
 //==============================================================================

@@ -1,4 +1,3 @@
-
 name: Build 4SAD Plugin
 
 on:
@@ -16,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest]
+        os: [windows-latest]
 
     steps:
       - name: Checkout repository
@@ -24,6 +23,9 @@ jobs:
 
       - name: Install CMake
         uses: lukka/get-cmake@latest
+
+      - name: Validate factory presets
+        run: python tools/validate_presets.py
 
       - name: Configure CMake
         run: cmake -B build -DCMAKE_BUILD_TYPE=Release
@@ -36,7 +38,7 @@ jobs:
         with:
           name: 4SAD-${{ matrix.os }}-VST3
           path: build/**/4SAD.vst3
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 14
 
       - name: Upload Standalone

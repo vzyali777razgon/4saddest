@@ -75,6 +75,8 @@ inline const Skin& skinFor (const juce::String& id)
           { 0x2a2c31, 0xd9dce2, 0xe8730a, 36, 0, 0.64f }, 0.0f, "SadComp: выравнивает громкость вокала. Clean, FET или Opto" },
         { "sat", "SATURATE", "сатурация", 340, M::Lava, 0x2a1710, 0xff6a1a, 0xffc08a, 0x6a2206, 0xf6dccb, 0x120704,
           { 0x1d1a1a, 0x35302f, 0xff7a20, 18, 2, 0.62f }, 0.62f, "SadSat: плотность и тепло. Tape, Tube, Solid или Rage" },
+        { "air", "AIR", "верхние гармоники", 340, M::Brushed, 0x18303e, 0x55c9ef, 0xd9f7ff, 0x0b566f, 0xe4f8ff, 0x06151d,
+          { 0x142a35, 0x9bdff2, 0x53c9f0, 18, 1, 0.62f }, 0.18f, "SadAir: добавляет верхние гармоники, а не просто поднимает верх EQ" },
         { "deess", "DE-ESS", "де-эссер", 300, M::Mesh, 0xc6cad0, 0x2f7df0, 0x22262f, 0xf4f6fa, 0x171a21, 0x071021,
           { 0x2b2f37, 0x4f9bff, 0xffffff, 24, 1, 0.60f }, 0.82f, "SadDeEss: приглушает резкие «с» и «ш»" },
         { "doubler", "DOUBLER", "дубль голоса", 340, M::Leather, 0xe98079, 0xfff1e4, 0xfff6ee, 0x9a3a38, 0x3f1210, 0x2a0c0c,
