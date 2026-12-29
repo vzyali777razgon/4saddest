@@ -172,9 +172,12 @@ private:
         if (id == "noise")
         {
             visual (new History (skin, mod, a, History::Kind::Gate), 18, 96, 244, 156);
-            knob ("noise_thresh", "Thresh", 140, 346, 104, "Всё тише порога приглушается. Ставь чуть выше уровня шума");
-            knob ("noise_reduce", "Reduce", 82, 482, 66, "На сколько дБ приглушать паузы");
-            knob ("noise_release", "Release", 198, 482, 66, "Как плавно гейт закрывается после фразы");
+            knob ("noise_thresh", "Thresh", 140, 334, 92, "Всё тише порога приглушается. Ставь чуть выше уровня шума");
+            knob ("noise_reduce", "Range", 82, 452, 60, "На сколько дБ приглушать паузы");
+            knob ("noise_release", "Release", 198, 452, 60, "Как плавно гейт закрывается после фразы");
+            knob ("noise_attack", "Attack", 48, 548, 42, "Как быстро гейт открывается");
+            knob ("noise_hold", "Hold", 140, 548, 42, "Сколько удерживать гейт открытым после фразы");
+            knob ("noise_hysteresis", "Hyst", 232, 548, 42, "Разница порогов открытия и закрытия");
         }
         else if (id == "tune")
         {
