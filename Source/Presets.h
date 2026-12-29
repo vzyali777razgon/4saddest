@@ -16,16 +16,24 @@ inline const std::vector<FactoryPreset>& factoryPresets()
         { "Init", "noise,tune,eq,comp,sat,deess,doubler,stereo,delay,reverb,limiter", "" },
 
         // 1. ALASKA PUFFER — ПАРАНОЙЯ:
-        // плотный современный lead, быстрая коррекция, контроль динамики и сибилянтов,
-        // умеренная гармоническая плотность и аккуратное стерео.
-        { "ПАРАНОЙЯ", "noise,tune,cheq,sat,comp,deess,doubler,stereo,limiter",
+        // Модульная реконструкция подтверждённой insert-цепи: gate/tune, saturation,
+        // bus-style compression, два этапа EQ, limiting, doubler и de-essing.
+        // Delay и reverb работают как внутренние wet-return-модули с малым wet level;
+        // это не отдельные DAW-шины. Fresh-Air-подобный верх пока приближается EQ,
+        // отдельного спектрального exciter-модуля в текущем DSP ещё нет.
+        { "ПАРАНОЙЯ", "noise,tune,sat,comp,cheq,limiter,doubler,deess,eq,delay,reverb,stereo",
           "noise_thresh=-54;noise_reduce=12;noise_release=115;"
           "tune_speed=12;tune_amount=100;tune_humanize=8;tune_vibrato=0;tune_flex=8;"
-          "cheq_hpf=85;cheq_lf=-1.5;cheq_lmff=280;cheq_lmf=-2.2;cheq_hmff=4200;cheq_hmf=1.5;cheq_hf=2.2;"
           "sat_type=1;sat_drive=5.5;sat_tone=62;sat_mix=24;"
-          "comp_mode=1;comp_thresh=-23;comp_ratio=4.5;comp_attack=4;comp_release=75;comp_makeup=3.5;"
-          "deess_mode=0;deess_amount=38;deess_freq=6800;doubler_voices=0;doubler_detune=8;doubler_delay=18;doubler_width=72;doubler_mix=13;"
-          "stereo_width=112;lim_gain=2.5;lim_ceiling=-1;lim_release=65" },
+          "comp_mode=1;comp_thresh=-23;comp_ratio=4.5;comp_attack=4;comp_release=75;comp_makeup=3.5;comp_mix=82;"
+          "cheq_hpf=85;cheq_lf=-1.5;cheq_lmff=280;cheq_lmf=-2.2;cheq_hmff=4200;cheq_hmf=1.5;cheq_hf=2.2;"
+          "lim_gain=2.5;lim_ceiling=-1;lim_release=65;"
+          "doubler_voices=0;doubler_detune=8;doubler_delay=18;doubler_width=72;doubler_mix=13;"
+          "deess_mode=0;deess_amount=38;deess_freq=6800;"
+          "eq_low=-0.8;eq_lowfreq=120;eq_mid=0.4;eq_midfreq=2400;eq_q=1.1;eq_high=2.0;eq_highfreq=10500;"
+          "delay_sync=3;delay_fb=12;delay_mix=4;delay_duck=75;"
+          "reverb_type=1;reverb_size=35;reverb_decay=28;reverb_pre=24;reverb_mix=5;reverb_duck=65;"
+          "stereo_width=108" },
 
         // 2. TEWIQ — PROJECT_1: тёмный, собранный lead с контролируемой нижней серединой.
         { "ТЁМНЫЙ ПРИНЦ", "noise,tune,cheq,comp,sat,deess,delay,reverb,limiter",
