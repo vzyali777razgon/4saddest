@@ -73,7 +73,7 @@ inline const std::vector<FactoryPreset>& factoryPresets()
 
         // 6. SLAYR — BRAND NEW: агрессивная атака, заметная коррекция и насыщение.
         { "slayr", "noise,tune,cheq,comp,sat,air,deess,delay,limiter",
-          "noise_thresh=-50;noise_reduce=16;noise_release=90;tune_speed=0;tune_amount=100;tune_humanize=0;tune_vibrato=0;tune_flex=0;"
+          "noise_thresh=-50;noise_reduce=16;noise_release=90;noise_attack=0.6;noise_hold=28;noise_hysteresis=3;tune_speed=0;tune_amount=100;tune_humanize=0;tune_vibrato=0;tune_flex=0;"
           "cheq_hpf=115;cheq_lf=-2.5;cheq_lmff=500;cheq_lmf=-2;cheq_hmff=3800;cheq_hmf=2.5;cheq_hf=3;"
           "comp_mode=1;comp_thresh=-29;comp_ratio=8;comp_attack=1;comp_release=55;comp_makeup=7;"
           "sat_type=3;sat_drive=11;sat_tone=72;sat_mix=38;deess_amount=46;deess_freq=7600;"
