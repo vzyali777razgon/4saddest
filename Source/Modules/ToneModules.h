@@ -224,6 +224,87 @@ private:
 };
 
 //==============================================================================
+//==============================================================================
+// High-band harmonic exciter. Generates band-limited upper harmonics rather than
+// applying a static high-shelf boost. All state is allocated in the module object.
+class SadAir : public Module
+{
+public:
+    SadAir() : Module ("SadAir", "air") {}
+
+    void addParameters (Layout& l) override
+    {
+        addFloat (l, "air_amount", "Air Harmonics", 0.f, 100.f, 1.f, 0.f, "%");
+        addFloat (l, "air_freq", "Air Frequency", 2000.f, 12000.f, 10.f, 6500.f, "Hz", 6000.f);
+        addFloat (l, "air_drive", "Air Drive", 1.f, 8.f, 0.1f, 3.f, "x", 2.5f);
+        addFloat (l, "air_mix", "Air Mix", 0.f, 100.f, 1.f, 100.f, "%");
+    }
+
+    void attach (Apvts& a) override
+    {
+        amount = a.getRawParameterValue ("air_amount");
+        frequency = a.getRawParameterValue ("air_freq");
+        drive = a.getRawParameterValue ("air_drive");
+        mix = a.getRawParameterValue ("air_mix");
+    }
+
+    void prepare (double sampleRate) override
+    {
+        sr = juce::jmax (8000.0, sampleRate);
+        reset();
+    }
+
+    void reset() override
+    {
+        lowInput.fill (0.0f);
+        lowHarmonic.fill (0.0f);
+        amountSmooth = amount != nullptr ? amount->load() * 0.01f : 0.0f;
+    }
+
+    void process (float* const* ch, int chs, int n) override
+    {
+        const float cutoff = juce::jlimit (2000.0f, (float) (sr * 0.40), frequency->load());
+        const float inputAlpha = 1.0f - std::exp (-juce::MathConstants<float>::twoPi * cutoff / (float) sr);
+        const float harmonicCutoff = juce::jmin (cutoff * 0.75f, (float) (sr * 0.35));
+        const float harmonicAlpha = 1.0f - std::exp (-juce::MathConstants<float>::twoPi * harmonicCutoff / (float) sr);
+        const float target = amount->load() * 0.01f * mix->load() * 0.01f;
+        const float driveAmount = drive->load();
+
+        for (int c = 0; c < juce::jmin (chs, 2); ++c)
+        {
+            float* x = ch[c];
+            float low = lowInput[(size_t) c];
+            float harmonicLow = lowHarmonic[(size_t) c];
+
+            for (int i = 0; i < n; ++i)
+            {
+                amountSmooth += (target - amountSmooth) * 0.0025f;
+                const float dry = x[i];
+                low += inputAlpha * (dry - low);
+                const float high = dry - low;
+
+                // Softly limited upper band generates a second-harmonic component.
+                // A second high-pass keeps low-frequency products out of the mix.
+                const float shaped = std::tanh (high * driveAmount);
+                const float square = shaped * shaped;
+                harmonicLow += harmonicAlpha * (square - harmonicLow);
+                const float upperHarmonic = square - harmonicLow;
+                x[i] = dry + upperHarmonic * (0.35f * amountSmooth);
+            }
+
+            lowInput[(size_t) c] = low;
+            lowHarmonic[(size_t) c] = harmonicLow;
+        }
+    }
+
+private:
+    Param amount = nullptr, frequency = nullptr, drive = nullptr, mix = nullptr;
+    double sr = 44100.0;
+    std::array<float, 2> lowInput {}, lowHarmonic {};
+    float amountSmooth = 0.0f;
+};
+
+//==============================================================================
 // ui: 0 подавление, дБ; 1 пик выхода
 class SadLimiter : public Module
 {
