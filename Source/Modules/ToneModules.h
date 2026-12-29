@@ -263,37 +263,40 @@ public:
 
     void process (float* const* ch, int chs, int n) override
     {
+        const int channels = juce::jlimit (1, 2, chs);
         const float cutoff = juce::jlimit (2000.0f, (float) (sr * 0.40), frequency->load());
         const float inputAlpha = 1.0f - std::exp (-juce::MathConstants<float>::twoPi * cutoff / (float) sr);
         const float harmonicCutoff = juce::jmin (cutoff * 0.75f, (float) (sr * 0.35));
         const float harmonicAlpha = 1.0f - std::exp (-juce::MathConstants<float>::twoPi * harmonicCutoff / (float) sr);
         const float target = amount->load() * 0.01f * mix->load() * 0.01f;
         const float driveAmount = drive->load();
+        float low[2] = { lowInput[0], lowInput[1] };
+        float harmonicLow[2] = { lowHarmonic[0], lowHarmonic[1] };
 
-        for (int c = 0; c < juce::jmin (chs, 2); ++c)
+        for (int i = 0; i < n; ++i)
         {
-            float* x = ch[c];
-            float low = lowInput[(size_t) c];
-            float harmonicLow = lowHarmonic[(size_t) c];
-
-            for (int i = 0; i < n; ++i)
+            // One shared control trajectory keeps stereo channels perfectly linked.
+            amountSmooth += (target - amountSmooth) * 0.0025f;
+            for (int c = 0; c < channels; ++c)
             {
-                amountSmooth += (target - amountSmooth) * 0.0025f;
-                const float dry = x[i];
-                low += inputAlpha * (dry - low);
-                const float high = dry - low;
+                const float dry = ch[c][i];
+                low[c] += inputAlpha * (dry - low[c]);
+                const float high = dry - low[c];
 
                 // Softly limited upper band generates a second-harmonic component.
                 // A second high-pass keeps low-frequency products out of the mix.
                 const float shaped = std::tanh (high * driveAmount);
                 const float square = shaped * shaped;
-                harmonicLow += harmonicAlpha * (square - harmonicLow);
-                const float upperHarmonic = square - harmonicLow;
-                x[i] = dry + upperHarmonic * (0.35f * amountSmooth);
+                harmonicLow[c] += harmonicAlpha * (square - harmonicLow[c]);
+                const float upperHarmonic = square - harmonicLow[c];
+                ch[c][i] = dry + upperHarmonic * (0.35f * amountSmooth);
             }
+        }
 
-            lowInput[(size_t) c] = low;
-            lowHarmonic[(size_t) c] = harmonicLow;
+        for (int c = 0; c < channels; ++c)
+        {
+            lowInput[(size_t) c] = low[c];
+            lowHarmonic[(size_t) c] = harmonicLow[c];
         }
     }
 
