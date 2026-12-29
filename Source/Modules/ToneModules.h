@@ -16,25 +16,31 @@ public:
     {
         addFloat (l, "noise_thresh",  "Noise Threshold", -80.f, -20.f, 0.1f, -55.f, "dB");
         addFloat (l, "noise_reduce",  "Noise Reduction",   0.f,  40.f, 0.1f,  20.f, "dB");
+        addFloat (l, "noise_attack",  "Noise Attack",      0.1f, 30.f, 0.1f, 1.5f, "ms", 2.0f);
         addFloat (l, "noise_release", "Noise Release",    20.f, 600.f, 1.f,  150.f, "ms", 150.f);
+        addFloat (l, "noise_hold",    "Noise Hold",        0.f, 250.f, 1.f,   45.f, "ms");
+        addFloat (l, "noise_hysteresis", "Noise Hysteresis", 0.f, 12.f, 0.1f, 4.f, "dB");
     }
     void attach (Apvts& a) override
     {
         th = a.getRawParameterValue ("noise_thresh");
         red = a.getRawParameterValue ("noise_reduce");
+        atk = a.getRawParameterValue ("noise_attack");
         rel = a.getRawParameterValue ("noise_release");
+        hold = a.getRawParameterValue ("noise_hold");
+        hyst = a.getRawParameterValue ("noise_hysteresis");
     }
     void prepare (double s) override { gate.prepare (s); }
     void reset() override { gate.reset(); }
     void process (float* const* ch, int chs, int n) override
     {
-        gate.process (ch, chs, n, { th->load(), red->load(), rel->load() });
+        gate.process (ch, chs, n, { th->load(), red->load(), atk->load(), rel->load(), hold->load(), hyst->load() });
         set (0, gate.meterInDb);
         set (1, gate.meterCutDb);
     }
 private:
     dsp::Gate gate;
-    Param th = nullptr, red = nullptr, rel = nullptr;
+    Param th = nullptr, red = nullptr, atk = nullptr, rel = nullptr, hold = nullptr, hyst = nullptr;
 };
 
 //==============================================================================
