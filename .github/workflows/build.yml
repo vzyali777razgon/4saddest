@@ -24,6 +24,9 @@ jobs:
       - name: Install CMake
         uses: lukka/get-cmake@latest
 
+      - name: Validate factory presets
+        run: python tools/validate_presets.py
+
       - name: Configure CMake
         run: cmake -B build -DCMAKE_BUILD_TYPE=Release
 
