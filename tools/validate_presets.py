@@ -14,6 +14,8 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "Source"
 PRESETS = SOURCE / "Presets.h"
+THEME = SOURCE / "UI" / "Theme.h"
+PANEL = SOURCE / "UI" / "Panel.h"
 MODULE_FILES = [
     SOURCE / "Modules" / "ToneModules.h",
     SOURCE / "Modules" / "SpaceModules.h",
@@ -76,7 +78,16 @@ def main():
     # Rack's concrete module IDs are the stable IDs passed to Module's ctor.
     module_ids = set(re.findall(r'Module\s*\(\s*"[^"]+"\s*,\s*"([^"]+)"', "\n".join(module_texts)))
     module_ids.update(("chorus", "flanger", "flangus"))
+    theme_text = THEME.read_text(encoding="utf-8")
+    panel_text = PANEL.read_text(encoding="utf-8")
+    skin_ids = set(re.findall(r'\{\s*"([^"]+)"\s*,\s*"[^"]+"\s*,\s*"[^"]+"', theme_text))
+    panel_ids = set(re.findall(r'id\s*==\s*"([^"]+)"', panel_text))
     errors = []
+    for module_id in sorted(module_ids):
+        if module_id not in skin_ids:
+            errors.append(f"module {module_id}: missing UI skin")
+        if module_id not in panel_ids:
+            errors.append(f"module {module_id}: missing UI panel controls")
     for name, order, value_text in presets:
         unknown_modules = sorted(set(order) - module_ids)
         if unknown_modules:
