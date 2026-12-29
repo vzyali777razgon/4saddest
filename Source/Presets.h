@@ -90,7 +90,7 @@ inline const std::vector<FactoryPreset>& factoryPresets()
 
         // 8. CARDINPARIS — КРАСИВОЕ: чистый, яркий и эмоционально широкий мелодичный вокал.
         { "cardinparis", "noise,tune,cheq,comp,sat,air,deess,doubler,chorus,delay,reverb,limiter",
-          "noise_thresh=-58;noise_reduce=8;tune_speed=30;tune_amount=94;tune_humanize=30;tune_vibrato=12;"
+          "noise_thresh=-58;noise_reduce=8;noise_release=170;tune_speed=30;tune_amount=94;tune_humanize=30;tune_vibrato=12;"
           "cheq_hpf=80;cheq_lf=-1;cheq_lmff=280;cheq_lmf=-1.8;cheq_hmff=4200;cheq_hmf=1.8;cheq_hf=3;"
           "comp_mode=2;comp_thresh=-23;comp_ratio=2.8;comp_attack=16;comp_release=175;comp_makeup=3;"
           "sat_type=0;sat_drive=3;sat_tone=66;sat_mix=16;deess_amount=34;deess_freq=6900;"
