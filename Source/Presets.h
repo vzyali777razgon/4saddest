@@ -21,7 +21,7 @@ inline const std::vector<FactoryPreset>& factoryPresets()
         // Delay и reverb работают как внутренние wet-return-модули с малым wet level;
         // это не отдельные DAW-шины. Fresh-Air-подобный верх пока приближается EQ,
         // отдельного спектрального exciter-модуля в текущем DSP ещё нет.
-        { "ПАРАНОЙЯ", "noise,tune,sat,comp,cheq,limiter,doubler,deess,eq,delay,reverb,stereo",
+        { "ПАРАНОЙЯ", "noise,tune,sat,air,comp,cheq,limiter,doubler,deess,eq,delay,reverb,stereo",
           "noise_thresh=-54;noise_reduce=12;noise_release=115;"
           "tune_speed=12;tune_amount=100;tune_humanize=8;tune_vibrato=0;tune_flex=8;"
           "sat_type=1;sat_drive=5.5;sat_tone=62;sat_mix=24;"
@@ -36,7 +36,7 @@ inline const std::vector<FactoryPreset>& factoryPresets()
           "stereo_width=108" },
 
         // 2. TEWIQ — PROJECT_1: тёмный, собранный lead с контролируемой нижней серединой.
-        { "ТЁМНЫЙ ПРИНЦ", "noise,tune,cheq,comp,sat,deess,delay,reverb,limiter",
+        { "ТЁМНЫЙ ПРИНЦ", "noise,tune,cheq,comp,sat,air,deess,delay,reverb,limiter",
           "noise_thresh=-56;noise_reduce=10;noise_release=150;"
           "tune_speed=24;tune_amount=96;tune_humanize=18;tune_vibrato=8;"
           "cheq_hpf=95;cheq_lf=-2;cheq_lmff=420;cheq_lmf=-2.5;cheq_hmff=2600;cheq_hmf=1;cheq_hf=1.5;"
@@ -46,7 +46,7 @@ inline const std::vector<FactoryPreset>& factoryPresets()
           "reverb_type=2;reverb_size=42;reverb_decay=34;reverb_pre=18;reverb_mix=9;reverb_duck=55;lim_gain=2;lim_ceiling=-1" },
 
         // 3. MADK1D — ТАК ПОХУЙ: яркий, ритмичный и близкий к слушателю вокал.
-        { "MADK1D", "noise,tune,eq,comp,sat,deess,doubler,delay,limiter",
+        { "MADK1D", "noise,tune,eq,comp,sat,air,deess,doubler,delay,limiter",
           "noise_thresh=-52;noise_reduce=14;tune_speed=5;tune_amount=100;tune_humanize=0;tune_vibrato=0;"
           "eq_low=-2;eq_lowfreq=130;eq_mid=1.2;eq_midfreq=1800;eq_q=1.1;eq_high=3.5;eq_highfreq=8500;"
           "comp_mode=1;comp_thresh=-26;comp_ratio=6;comp_attack=2;comp_release=65;comp_makeup=5;"
@@ -55,7 +55,7 @@ inline const std::vector<FactoryPreset>& factoryPresets()
           "delay_mode=1;delay_sync=3;delay_fb=16;delay_mix=9;delay_duck=70;lim_gain=3;lim_ceiling=-1" },
 
         // 4. 3UMPH, DOPE17 — ЧЁРНЫЙ ШЁЛК: мягче верх, гладкая компрессия, широкая глубина.
-        { "TRENDY", "noise,tune,cheq,comp,sat,deess,doubler,chorus,reverb,limiter",
+        { "TRENDY", "noise,tune,cheq,comp,sat,air,deess,doubler,chorus,reverb,limiter",
           "noise_thresh=-58;noise_reduce=8;tune_speed=38;tune_amount=92;tune_humanize=38;tune_vibrato=18;"
           "cheq_hpf=75;cheq_lf=1;cheq_lmff=300;cheq_lmf=-1.5;cheq_hmff=3200;cheq_hmf=1;cheq_hf=1.8;"
           "comp_mode=2;comp_thresh=-22;comp_ratio=2.6;comp_attack=22;comp_release=190;comp_makeup=2.5;"
@@ -64,7 +64,7 @@ inline const std::vector<FactoryPreset>& factoryPresets()
           "chorus_rate=0.22;chorus_mix=8;reverb_type=1;reverb_size=48;reverb_decay=42;reverb_pre=26;reverb_mix=13;lim_gain=1.8" },
 
         // 5. LUCY BEDROQUE — JUSTIN BIEBER 2010: воздушный, мелодичный, многослойный вокал.
-        { "Lucy Bedroque", "noise,tune,eq,comp,deess,doubler,stereo,delay,reverb,limiter",
+        { "Lucy Bedroque", "noise,tune,eq,comp,air,deess,doubler,stereo,delay,reverb,limiter",
           "noise_thresh=-60;noise_reduce=7;tune_speed=42;tune_amount=90;tune_humanize=42;tune_vibrato=22;tune_flex=32;"
           "eq_low=-1;eq_lowfreq=150;eq_mid=-1.2;eq_midfreq=520;eq_q=1.3;eq_high=4;eq_highfreq=10500;"
           "comp_mode=2;comp_thresh=-24;comp_ratio=2.4;comp_attack=20;comp_release=210;comp_makeup=3;"
@@ -72,7 +72,7 @@ inline const std::vector<FactoryPreset>& factoryPresets()
           "stereo_width=125;delay_sync=5;delay_fb=26;delay_mix=13;delay_duck=58;reverb_type=3;reverb_size=72;reverb_decay=68;reverb_pre=42;reverb_mix=22;reverb_duck=48;lim_gain=1.5" },
 
         // 6. SLAYR — BRAND NEW: агрессивная атака, заметная коррекция и насыщение.
-        { "slayr", "noise,tune,cheq,comp,sat,deess,delay,limiter",
+        { "slayr", "noise,tune,cheq,comp,sat,air,deess,delay,limiter",
           "noise_thresh=-50;noise_reduce=16;noise_release=90;tune_speed=0;tune_amount=100;tune_humanize=0;tune_vibrato=0;tune_flex=0;"
           "cheq_hpf=115;cheq_lf=-2.5;cheq_lmff=500;cheq_lmf=-2;cheq_hmff=3800;cheq_hmf=2.5;cheq_hf=3;"
           "comp_mode=1;comp_thresh=-29;comp_ratio=8;comp_attack=1;comp_release=55;comp_makeup=7;"
@@ -80,7 +80,7 @@ inline const std::vector<FactoryPreset>& factoryPresets()
           "delay_mode=1;delay_sync=3;delay_fb=12;delay_mix=6;delay_duck=75;lim_gain=4;lim_ceiling=-1.2;lim_release=45" },
 
         // 7. 3UMPH — ПРИЗРАК ОПЕРЫ: атмосферный, тёмный и пространственный lead.
-        { "3umph", "noise,tune,pitch,cheq,comp,sat,doubler,phaser,reverb,limiter",
+        { "3umph", "noise,tune,pitch,cheq,comp,sat,air,doubler,phaser,reverb,limiter",
           "noise_thresh=-57;noise_reduce=9;tune_speed=18;tune_amount=98;tune_humanize=12;"
           "pitch_semi=0;pitch_formant=-0.5;pitch_mix=18;"
           "cheq_hpf=90;cheq_lf=-2;cheq_lmff=350;cheq_lmf=-2;cheq_hmff=3000;cheq_hmf=1.5;cheq_hf=1;"
@@ -89,7 +89,7 @@ inline const std::vector<FactoryPreset>& factoryPresets()
           "phaser_rate=0.12;phaser_mix=7;reverb_type=3;reverb_size=82;reverb_decay=78;reverb_pre=55;reverb_mix=25;reverb_duck=42;lim_gain=2" },
 
         // 8. CARDINPARIS — КРАСИВОЕ: чистый, яркий и эмоционально широкий мелодичный вокал.
-        { "cardinparis", "noise,tune,cheq,comp,sat,deess,doubler,chorus,delay,reverb,limiter",
+        { "cardinparis", "noise,tune,cheq,comp,sat,air,deess,doubler,chorus,delay,reverb,limiter",
           "noise_thresh=-58;noise_reduce=8;tune_speed=30;tune_amount=94;tune_humanize=30;tune_vibrato=12;"
           "cheq_hpf=80;cheq_lf=-1;cheq_lmff=280;cheq_lmf=-1.8;cheq_hmff=4200;cheq_hmf=1.8;cheq_hf=3;"
           "comp_mode=2;comp_thresh=-23;comp_ratio=2.8;comp_attack=16;comp_release=175;comp_makeup=3;"
@@ -99,12 +99,12 @@ inline const std::vector<FactoryPreset>& factoryPresets()
           "reverb_type=1;reverb_size=58;reverb_decay=52;reverb_pre=32;reverb_mix=16;reverb_duck=50;lim_gain=1.8" },
 
         // 9. КОРОЛЕВСКИЙ XVII — DE JURE: тёмный плотный trap lead с жёстким центром.
-        { "XVII", "noise,tune,cheq,sat,comp,deess,stereo,delay,reverb,limiter",
+        { "XVII", "noise,tune,cheq,sat,air,comp,deess,stereo,delay,reverb,limiter",
           "noise_thresh=-53;noise_reduce=13;tune_speed=8;tune_amount=100;tune_humanize=4;tune_vibrato=0;"
           "cheq_hpf=100;cheq_lf=-3;cheq_lmff=450;cheq_lmf=-2.8;cheq_hmff=2800;cheq_hmf=2.2;cheq_hf=2;"
           "sat_type=3;sat_drive=9;sat_tone=55;sat_mix=34;comp_mode=1;comp_thresh=-27;comp_ratio=7;comp_attack=2.5;comp_release=85;comp_makeup=6;"
           "deess_amount=40;deess_freq=6800;stereo_width=105;delay_mode=1;delay_sync=3;delay_fb=14;delay_mix=7;delay_duck=72;"
-          "reverb_type=2;reverb_size=38;reverb_decay=32;reverb_pre=16;reverb_mix=8;reverb_duck=60;lim_gain=3;lim_ceiling=-1"
+          "reverb_type=2;reverb_size=38;reverb_decay=32;reverb_pre=16;reverb_mix=8;reverb_duck=60;lim_gain=3;lim_ceiling=-1air_amount=24;air_freq=7200;air_drive=3.2;air_mix=100;air_amount=12;air_freq=6100;air_drive=2.2;air_mix=100;air_amount=26;air_freq=7800;air_drive=3.4;air_mix=100;air_amount=8;air_freq=6500;air_drive=2;air_mix=100;air_amount=32;air_freq=9500;air_drive=2.8;air_mix=100;air_amount=18;air_freq=7200;air_drive=4.5;air_mix=100;air_amount=10;air_freq=5800;air_drive=2.5;air_mix=100;air_amount=25;air_freq=9000;air_drive=2.6;air_mix=100;air_amount=12;air_freq=6200;air_drive=3.5;air_mix=100;"
         },
     };
     return list;
