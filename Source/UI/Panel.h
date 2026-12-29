@@ -260,6 +260,15 @@ private:
             knob ("sat_out", "Output", 170, 518, 52, "Громкость насыщенного сигнала");
             knob ("sat_mix", "Mix", 276, 518, 52, "Параллельное подмешивание");
         }
+        else if (id == "air")
+        {
+            text ("UPPER HARMONICS", 170, 142, 20.0f, 0.9f);
+            text ("Generate controlled brightness above the selected frequency", 170, 178, 12.0f, 0.72f);
+            knob ("air_amount", "Amount", 170, 310, 104, "Сколько верхних гармоник добавить");
+            knob ("air_freq", "Freq", 80, 486, 58, "Частота, выше которой генерируются гармоники");
+            knob ("air_drive", "Drive", 170, 486, 58, "Насыщение исходной верхней полосы перед генерацией гармоник");
+            knob ("air_mix", "Mix", 260, 486, 58, "Подмешивание гармонического слоя");
+        }
         else if (id == "deess")
         {
             visual (new History (skin, mod, a, History::Kind::DeEss), 18, 96, 264, 146);
