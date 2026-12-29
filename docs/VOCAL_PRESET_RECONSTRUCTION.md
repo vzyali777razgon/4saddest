@@ -49,7 +49,8 @@ A separate screenshot description mentioned ValhallaDelay in an insert slot. Tre
 ## Current 4SAD implementation findings
 
 - The rack is a single serial chain (`Rack::process` iterates the live module IDs).
-- Existing modules include SadTune, SadEQ, SadChEQ, SadComp, SadSat, SadDeEss, SadLimiter, SadDoubler, SadDelay, SadReverb, SadStereo and modulation effects.
+- Existing modules include SadTune, SadEQ, SadChEQ, SadComp, SadSat, SadAir, SadDeEss, SadLimiter, SadDoubler, SadDelay, SadReverb, SadStereo and modulation effects.
+- SadNoise's gate now exposes attack, release, hold and hysteresis rather than hard-coding all gate timing; each reference preset has its own estimated timing values.
 - Existing SadEQ exposes only three bands (low shelf, one bell, high shelf); SadChEQ exposes HPF, low shelf, two bells and high shelf.
 - SadComp provides Clean/FET/Opto modes, threshold, ratio, attack, release, makeup and wet mix.
 - SadSat provides Tape/Tube/Solid/Rage modes, drive, tone, output and mix.
