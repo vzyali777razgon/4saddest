@@ -115,6 +115,16 @@ def main():
             lo, hi = schema[key]
             if not lo <= value <= hi:
                 errors.append(f"{name}: {key}={value} outside [{lo}, {hi}]")
+        if name != "Init":
+            required_gate = {"noise_thresh", "noise_reduce", "noise_attack", "noise_release", "noise_hold", "noise_hysteresis"}
+            missing_gate = sorted(required_gate - seen_parameters)
+            if missing_gate:
+                errors.append(f"{name}: missing reference-specific gate controls {missing_gate}")
+            if "air" in order:
+                required_air = {"air_amount", "air_freq", "air_drive", "air_mix"}
+                missing_air = sorted(required_air - seen_parameters)
+                if missing_air:
+                    errors.append(f"{name}: missing AIR controls {missing_air}")
     if errors:
         for error in errors:
             print(error, file=sys.stderr)
