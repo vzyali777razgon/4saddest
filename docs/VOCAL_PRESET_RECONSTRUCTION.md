@@ -62,7 +62,7 @@ A separate screenshot description mentioned ValhallaDelay in an insert slot. Tre
 
 ## Required engineering work
 
-1. Implement missing plugin-role DSP as real processors, not renamed generic effects: a controllable expander/gate, multiband or frequency-selective saturation/exciter, a Fresh-Air-like high-frequency harmonic enhancer, and a flexible multi-band parametric EQ.
+1. Continue implementing missing plugin-role DSP as real processors, not renamed generic effects: improve the existing gate into a controllable expander where needed, add frequency-selective or multiband saturation, and extend the current harmonic exciter / EQ only where reference analysis shows a concrete gap.
 2. Improve existing compressor, de-esser, pitch correction, doubler, delay and reverb only where reference analysis shows a concrete gap.
 3. Keep all processing real-time safe: no audio-thread allocations, blocking locks or parameter-dependent buffer resizing.
 4. Expose every new control through APVTS and preserve host state / .sadpreset round-trips.
@@ -73,7 +73,7 @@ A separate screenshot description mentioned ValhallaDelay in an insert slot. Tre
 
 - Nine separately named presets with distinct module orders and parameter values (first draft committed; refinement and validation remain).
 - No unsupported claim that the original third-party plugin knob values are known.
-- Parallel sends behave as actual parallel paths, not as serial insert substitutes.
+- The serial rack is described honestly; internal wet-return-style modules are not claimed to reproduce the original DAW's parallel send routing.
 - All preset parameters survive save/load and DAW state restore.
 - Build and runtime validation are reported separately; do not claim audio validation without rendering and listening to test material.
 
