@@ -19,8 +19,8 @@ inline const std::vector<FactoryPreset>& factoryPresets()
         // Модульная реконструкция подтверждённой insert-цепи: gate/tune, saturation,
         // bus-style compression, два этапа EQ, limiting, doubler и de-essing.
         // Delay и reverb работают как внутренние wet-return-модули с малым wet level;
-        // это не отдельные DAW-шины. Fresh-Air-подобный верх пока приближается EQ,
-        // отдельного спектрального exciter-модуля в текущем DSP ещё нет.
+        // это не отдельные DAW-шины. Верхняя гармоническая составляющая формируется
+        // отдельным внутренним модулем SadAir; его значения — стартовая реконструкция.
         { "ПАРАНОЙЯ", "noise,tune,sat,comp,air,cheq,limiter,doubler,deess,eq,delay,reverb,stereo",
           "noise_thresh=-54;noise_reduce=12;noise_release=115;"
           "tune_speed=12;tune_amount=100;tune_humanize=8;tune_vibrato=0;tune_flex=8;"
