@@ -94,11 +94,16 @@ def main():
             errors.append(f"{name}: unknown modules {unknown_modules}")
         if len(order) != len(set(order)):
             errors.append(f"{name}: duplicate module in chain")
+        seen_parameters = set()
         for pair in filter(None, value_text.split(";")):
             if "=" not in pair:
                 errors.append(f"{name}: malformed parameter token {pair!r}")
                 continue
             key, raw = pair.split("=", 1)
+            if key in seen_parameters:
+                errors.append(f"{name}: duplicate parameter {key}")
+                continue
+            seen_parameters.add(key)
             if key not in schema:
                 errors.append(f"{name}: unknown parameter {key}")
                 continue
@@ -114,7 +119,7 @@ def main():
         for error in errors:
             print(error, file=sys.stderr)
         raise SystemExit(1)
-    print(f"Validated {len(presets) - 1} factory presets (plus Init): module IDs, parameter IDs and ranges OK.")
+    print(f"Validated {len(presets) - 1} factory presets (plus Init): module IDs, unique parameter IDs and ranges OK.")
 
 if __name__ == "__main__":
     main()
