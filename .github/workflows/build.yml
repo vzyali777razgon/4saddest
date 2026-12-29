@@ -38,7 +38,7 @@ jobs:
         with:
           name: 4SAD-${{ matrix.os }}-VST3
           path: build/**/4SAD.vst3
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 14
 
       - name: Upload Standalone
