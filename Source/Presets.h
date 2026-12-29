@@ -47,7 +47,7 @@ inline const std::vector<FactoryPreset>& factoryPresets()
 
         // 3. MADK1D — ТАК ПОХУЙ: яркий, ритмичный и близкий к слушателю вокал.
         { "MADK1D", "noise,tune,eq,comp,sat,air,deess,doubler,delay,limiter",
-          "noise_thresh=-52;noise_reduce=14;tune_speed=5;tune_amount=100;tune_humanize=0;tune_vibrato=0;"
+          "noise_thresh=-52;noise_reduce=14;noise_release=75;tune_speed=5;tune_amount=100;tune_humanize=0;tune_vibrato=0;"
           "eq_low=-2;eq_lowfreq=130;eq_mid=1.2;eq_midfreq=1800;eq_q=1.1;eq_high=3.5;eq_highfreq=8500;"
           "comp_mode=1;comp_thresh=-26;comp_ratio=6;comp_attack=2;comp_release=65;comp_makeup=5;"
           "sat_type=2;sat_drive=7;sat_tone=70;sat_mix=32;deess_amount=42;deess_freq=7200;"
@@ -56,7 +56,7 @@ inline const std::vector<FactoryPreset>& factoryPresets()
 
         // 4. 3UMPH, DOPE17 — ЧЁРНЫЙ ШЁЛК: мягче верх, гладкая компрессия, широкая глубина.
         { "TRENDY", "noise,tune,cheq,comp,sat,air,deess,doubler,chorus,reverb,limiter",
-          "noise_thresh=-58;noise_reduce=8;tune_speed=38;tune_amount=92;tune_humanize=38;tune_vibrato=18;"
+          "noise_thresh=-58;noise_reduce=8;noise_release=170;noise_release=190;tune_speed=38;tune_amount=92;tune_humanize=38;tune_vibrato=18;"
           "cheq_hpf=75;cheq_lf=1;cheq_lmff=300;cheq_lmf=-1.5;cheq_hmff=3200;cheq_hmf=1;cheq_hf=1.8;"
           "comp_mode=2;comp_thresh=-22;comp_ratio=2.6;comp_attack=22;comp_release=190;comp_makeup=2.5;"
           "sat_type=0;sat_drive=3.5;sat_tone=58;sat_mix=18;deess_amount=30;deess_freq=6500;"
@@ -65,7 +65,7 @@ inline const std::vector<FactoryPreset>& factoryPresets()
 
         // 5. LUCY BEDROQUE — JUSTIN BIEBER 2010: воздушный, мелодичный, многослойный вокал.
         { "Lucy Bedroque", "noise,tune,eq,comp,air,deess,doubler,stereo,delay,reverb,limiter",
-          "noise_thresh=-60;noise_reduce=7;tune_speed=42;tune_amount=90;tune_humanize=42;tune_vibrato=22;tune_flex=32;"
+          "noise_thresh=-60;noise_reduce=7;noise_release=210;tune_speed=42;tune_amount=90;tune_humanize=42;tune_vibrato=22;tune_flex=32;"
           "eq_low=-1;eq_lowfreq=150;eq_mid=-1.2;eq_midfreq=520;eq_q=1.3;eq_high=4;eq_highfreq=10500;"
           "comp_mode=2;comp_thresh=-24;comp_ratio=2.4;comp_attack=20;comp_release=210;comp_makeup=3;"
           "deess_amount=36;deess_freq=7000;doubler_voices=1;doubler_detune=14;doubler_delay=28;doubler_width=96;doubler_mix=23;"
@@ -81,7 +81,7 @@ inline const std::vector<FactoryPreset>& factoryPresets()
 
         // 7. 3UMPH — ПРИЗРАК ОПЕРЫ: атмосферный, тёмный и пространственный lead.
         { "3umph", "noise,tune,pitch,cheq,comp,sat,air,doubler,phaser,reverb,limiter",
-          "noise_thresh=-57;noise_reduce=9;tune_speed=18;tune_amount=98;tune_humanize=12;"
+          "noise_thresh=-57;noise_reduce=9;noise_release=175;tune_speed=18;tune_amount=98;tune_humanize=12;"
           "pitch_semi=0;pitch_formant=-0.5;pitch_mix=18;"
           "cheq_hpf=90;cheq_lf=-2;cheq_lmff=350;cheq_lmf=-2;cheq_hmff=3000;cheq_hmf=1.5;cheq_hf=1;"
           "comp_mode=2;comp_thresh=-24;comp_ratio=3.2;comp_attack=18;comp_release=180;comp_makeup=3;"
@@ -100,7 +100,7 @@ inline const std::vector<FactoryPreset>& factoryPresets()
 
         // 9. КОРОЛЕВСКИЙ XVII — DE JURE: тёмный плотный trap lead с жёстким центром.
         { "XVII", "noise,tune,cheq,sat,air,comp,deess,stereo,delay,reverb,limiter",
-          "noise_thresh=-53;noise_reduce=13;tune_speed=8;tune_amount=100;tune_humanize=4;tune_vibrato=0;"
+          "noise_thresh=-53;noise_reduce=13;noise_release=95;tune_speed=8;tune_amount=100;tune_humanize=4;tune_vibrato=0;"
           "cheq_hpf=100;cheq_lf=-3;cheq_lmff=450;cheq_lmf=-2.8;cheq_hmff=2800;cheq_hmf=2.2;cheq_hf=2;"
           "sat_type=3;sat_drive=9;sat_tone=55;sat_mix=34;comp_mode=1;comp_thresh=-27;comp_ratio=7;comp_attack=2.5;comp_release=85;comp_makeup=6;"
           "deess_amount=40;deess_freq=6800;stereo_width=105;delay_mode=1;delay_sync=3;delay_fb=14;delay_mix=7;delay_duck=72;"
