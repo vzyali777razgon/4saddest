@@ -13,7 +13,7 @@ inline const std::vector<FactoryPreset>& factoryPresets()
 {
     static const std::vector<FactoryPreset> list =
     {
-        { "Init", "noise,tune,eq,comp,sat,deess,doubler,stereo,delay,reverb,limiter", "" },
+        { "Init", "noise,tune,eq,comp,sat,air,deess,doubler,stereo,delay,reverb,limiter", "" },
 
         // 1. ALASKA PUFFER — ПАРАНОЙЯ:
         // Модульная реконструкция подтверждённой insert-цепи: gate/tune, saturation,
