@@ -57,20 +57,21 @@ A separate screenshot description mentioned ValhallaDelay in an insert slot. Tre
 - SadReverb provides Room/Plate/Chamber/Hall types, size, decay, pre-delay, cuts, modulation, mix and ducking.
 - SadDoubler provides 2/4 voices, detune, delay, width and mix.
 - There is currently no independent send/return bus or parallel compressor path in Rack.
-- Existing factory presets are broad starter presets and do not yet encode the nine reference reconstructions.
+- A first draft of all nine reference-named factory presets has now been added in `Source/Presets.h` (commit `ff7bcd0`). They use existing 4SAD modules and distinct chains/parameter sets; they are estimated starting points, not measured copies of the original sessions.
+- The current Rack remains a serial module chain. This task does not require recreating the original DAW send routing: the goal is to build dedicated 4SAD DSP modules whose processing character approximates the named plugin roles.
 
 ## Required engineering work
 
-1. Add parallel send/return processing with independent wet level and stable real-time behavior. The audio thread must not allocate or block.
-2. Allow dedicated parallel compressor and reverb instances without reusing serial module state.
-3. Preserve dry/wet alignment and account for latency in plugin-reported latency and bypass.
-4. Serialize new controls through APVTS so host state and .sadpreset files restore correctly.
-5. Add reference-specific factory preset entries only after the required controls exist.
-6. Validate build, state round-trip, latency, mono/stereo behavior, and audio-thread safety.
+1. Implement missing plugin-role DSP as real processors, not renamed generic effects: a controllable expander/gate, multiband or frequency-selective saturation/exciter, a Fresh-Air-like high-frequency harmonic enhancer, and a flexible multi-band parametric EQ.
+2. Improve existing compressor, de-esser, pitch correction, doubler, delay and reverb only where reference analysis shows a concrete gap.
+3. Keep all processing real-time safe: no audio-thread allocations, blocking locks or parameter-dependent buffer resizing.
+4. Expose every new control through APVTS and preserve host state / .sadpreset round-trips.
+5. Refine all nine presets together as modules become available; don't optimize one reference while leaving the other eight generic.
+6. Validate build, state round-trip, latency, mono/stereo behavior, and audio-thread safety. Render and listen before claiming sound-quality validation.
 
 ## Acceptance criteria
 
-- Nine separately named presets with distinct module orders and parameter values.
+- Nine separately named presets with distinct module orders and parameter values (first draft committed; refinement and validation remain).
 - No unsupported claim that the original third-party plugin knob values are known.
 - Parallel sends behave as actual parallel paths, not as serial insert substitutes.
 - All preset parameters survive save/load and DAW state restore.
